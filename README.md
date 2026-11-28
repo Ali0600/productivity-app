@@ -135,29 +135,6 @@ targets/                    # Generated Screen Time extensions (Shield*, Activit
 
 See [CLAUDE.md](CLAUDE.md) for the full architecture, data model, and UI conventions.
 
-## Experience Gained
-
-Skills and practices this project shows:
-
-- **Mobile CI/CD** — a GitHub Actions pipeline that lints and unit-tests every push and PR, and
-  lets an over-the-air release through only when both pass, with EAS Build/Update/Submit for shipping binaries.
-- **Release engineering on a locked-down platform** — runtime-version pinning so OTA bundles only
-  reach builds that can run them, plus treating TestFlight's 90-day build expiry and Apple's
-  approval-gated entitlements as scheduling constraints rather than surprises.
-- **Native platform integration** — Apple Screen Time (FamilyControls, ManagedSettings,
-  DeviceActivity) through an Expo config plugin with app-group-shared extensions, loaded defensively so
-  a build without the native module degrades instead of crashing.
-- **Test design** — pure decision logic pulled out of the UI and native side effects, then proven by
-  breaking each guard on purpose: a mutation harness (`npm run test:mutations`) plants 56 bugs in
-  the pet's rules and every one is caught by its named test, with the suite pinned to a
-  daylight-saving time zone so CI's UTC cannot hide day-boundary bugs.
-- **Fail-safe defaults** — enforcement paths that fail open, so a deleted or renamed dependency can
-  never leave a user stuck behind a block they cannot clear.
-- **Local-first data engineering** — an AsyncStorage-backed model with debounced saving, schema
-  normalization on load, checked backup import/export, and an append-only completion history
-  that drives streaks, analytics and the pet, which reads it through a watermark so no
-  completion path can skip it and a lost save heals on the next launch.
-
 ## License
 
 Private project.
