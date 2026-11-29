@@ -65,11 +65,11 @@ eas build --profile development --platform ios
 ## Build & Deploy
 
 ```bash
-# Production build for the App Store
-eas build --profile production --platform ios
+# Production build, made on EAS from main by the manual "EAS Build" workflow
+gh workflow run eas-build.yml --ref main -f platform=ios -f profile=production
 
-# Submit to App Store / TestFlight
-eas submit --platform ios
+# Submit a finished build to TestFlight (eas.json holds the App Store Connect app id)
+eas submit --platform ios --profile production --id <build-id> --non-interactive --no-auto-testflight-setup
 
 # Ship a JS-only change over-the-air (no rebuild)
 eas update
@@ -78,6 +78,9 @@ eas update
 `runtimeVersion` is pinned to `appVersion`. So a **native** change (a new native module, an SDK
 bump, an Info.plist or entitlement edit) needs a new build **and** a version bump in `app.config.js`,
 `package.json`, and `package-lock.json`. JS-only changes ship via `eas update`.
+
+Every build is build number 1, so App Store Connect accepts one upload per version: a rebuild always
+comes with a version bump. A TestFlight build stops opening 90 days after its upload.
 
 ## CI/CD
 

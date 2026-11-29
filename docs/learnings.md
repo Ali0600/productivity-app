@@ -166,3 +166,11 @@ A haptic or a screen-reader announcement placed in each component that shows an 
 **Why it came up:** at first each pet view handled the reaction to a finished task, haptic and VoiceOver line included. The pet page is a modal that stays mounted while closed, so on the list screen a probe counted 2 announcements and 2 haptics per event instead of 1, and still 2 with the pet switched off, where 0 was expected. Now the provider works out one reaction per batch of events and fires the haptic and the announcement there, skipping both while the pet is hidden; the views only animate.
 
 **Takeaway:** put once-per-event effects (haptics, sounds, announcements, analytics) where the event is produced, and let the views that subscribe handle only what they draw. A closed modal that stays mounted still counts as a subscriber.
+
+## A release runs unattended only once the interactive flow's answers live in config
+
+An interactive release command quietly asks for things: which app, which account, a sign-in. A CI job or an agent can't run it until each of those answers is written where the command reads it. Whatever is secret goes in the service's credential store, not the repo.
+
+**Why it came up:** all 43 earlier iOS submissions ran interactively. For 1.0.38 the build and the submit had to run with nobody at the keyboard. The build needed nothing new: EAS already stored an App Store Connect API key, created by the very first submission, and used it to sign in to Apple. The submit stopped on one missing answer, the app's App Store Connect id (`ascAppId`), which non-interactive mode reads only from `eas.json`. That id was in every earlier submission record (`eas submit:list`), so one line in `eas.json` made the release scriptable. The non-interactive path also has a default of its own: `--auto-testflight-setup` makes sure a "Team (Expo)" TestFlight group exists and invites every admin to it, so the submit passes `--no-auto-testflight-setup` and stays an upload only, like the ones before it.
+
+**Takeaway:** before automating a release, list what the interactive path asks for, move each non-secret answer into config and each secret into the credential store, and read the defaults the non-interactive path applies on its own.
