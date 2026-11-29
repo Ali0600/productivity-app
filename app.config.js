@@ -6,7 +6,7 @@ export default ({ config }) => {
     expo: {
       name: "ADHD Habits",
       slug: "adhd-habits",
-      version: "1.0.37",
+      version: "1.0.38",
       orientation: "portrait",
       icon: "./app/assets/icon.png",
       // Dark, not light: this is a dark-only app, and forcing light pins every
